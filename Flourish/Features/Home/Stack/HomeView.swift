@@ -1,5 +1,5 @@
 //
-//  ContentView.swift
+//  HomeView.swift
 //  Flourish
 //
 //  Created by พัดพัด on 20/12/26.
@@ -7,18 +7,13 @@
 
 import SwiftUI
 
-struct ContentView: View {
+struct HomeView: View {
     var body: some View {
         VStack {
-            Image(systemName: "globe")
+            Image(systemName: "house")
                 .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Text("Home")
         }
         .padding()
     }
-}
-
-#Preview {
-    ContentView()
 }
