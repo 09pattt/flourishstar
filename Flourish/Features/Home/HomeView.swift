@@ -28,66 +28,9 @@ struct HomeView: View {
                         .foregroundStyle(.primary)
                 }
                 
-                // MARK: - Today view
+                // Home content stack
+                TodayView()
                 
-                Text("Today")
-                    .font(.title.bold())
-                
-                HStack(spacing: 12) {
-                    
-                    // Remaining
-                    VStack(alignment: .leading, spacing: 12) {
-                        
-                        HStack {
-                            Image(systemName: "star.calendar")
-                                .font(.title)
-                            
-                            Spacer()
-                            
-                            Text("12")
-                                .font(.title.bold())
-                        }
-                        
-                        VStack(alignment: .trailing) {
-                            Text("Remaining")
-                                .font(.subheadline.weight(.medium))
-                        }
-                    }
-                    .foregroundStyle(Color.blue)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding()
-                    .background(Color.blue.opacity(0.12))
-                    .clipShape(
-                        RoundedRectangle(cornerRadius: 24)
-                    )
-                    
-                    // Done
-                    VStack(alignment: .leading, spacing: 12) {
-                        
-                        HStack {
-                            Image(systemName: "checkmark")
-                                .font(.title)
-                            
-                            Spacer()
-                            
-                            Text("8")
-                                .font(.title.bold())
-                        }
-                        
-                        VStack(alignment: .trailing) {
-                            Text("Done")
-                                .font(.subheadline.weight(.medium))
-                        }
-                    }
-                    .fontDesign(.rounded)
-                    .foregroundStyle(Color.green)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding()
-                    .background(Color.green.opacity(0.12))
-                    .clipShape(
-                        RoundedRectangle(cornerRadius: 24)
-                    )
-                }
             }
             .padding(.horizontal)
         }
@@ -162,6 +105,69 @@ struct HomeView: View {
     }
 }
 
-#Preview {
-    HomeView()
+// MARK: - Today view
+
+private struct TodayView: View {
+    @State private var isExpanded: Bool = true
+    
+    var body: some View {
+        DisclosureGroup(isExpanded: $isExpanded) {
+            HStack(spacing: 12) {
+                Card(
+                    icon: "star.calendar",
+                    title: "5",
+                    text: "Remaining",
+                    color: Color.pink
+                )
+                
+                Card(
+                    icon: "checkmark",
+                    title: "39",
+                    text: "Done",
+                    color: Color.blue
+                )
+            }
+        } label: {
+            Text("Today")
+                .font(.title.bold())
+        }
+        .tint(.primary)
+    }
+    
+    // MARK: Card
+    
+    private struct Card: View {
+        let icon: String
+        let title: String
+        let text: String
+        let color: Color
+        
+        var body: some View {
+            VStack(alignment: .leading, spacing: 12) {
+                
+                HStack {
+                    Image(systemName: icon)
+                        .font(.title)
+                    
+                    Spacer()
+                    
+                    Text(title)
+                        .font(.title.bold())
+                }
+                
+                VStack(alignment: .trailing) {
+                    Text(text)
+                        .font(.subheadline.weight(.medium))
+                }
+            }
+            .fontDesign(.rounded)
+            .foregroundStyle(color)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
+            .background(color.opacity(0.15))
+            .clipShape(
+                RoundedRectangle(cornerRadius: 24)
+            )
+        }
+    }
 }
