@@ -29,7 +29,9 @@ struct HomeView: View {
                 }
                 
                 // Home content stack
+                TourView()
                 TodayView()
+                ReorderButton()
                 
             }
             .padding(.horizontal)
@@ -127,9 +129,10 @@ private struct TodayView: View {
                     color: Color.blue
                 )
             }
+            .padding(.vertical)
         } label: {
-            Text("Today")
-                .font(.title.bold())
+            Label("Today", systemImage: "calendar.day")
+                .font(.headline.bold())
         }
         .tint(.primary)
     }
@@ -168,6 +171,44 @@ private struct TodayView: View {
             .clipShape(
                 RoundedRectangle(cornerRadius: 24)
             )
+        }
+    }
+}
+
+// MARK: - Tour view
+
+private struct TourView: View {
+    @State private var isExpanded: Bool = true
+    
+    var body: some View {
+        DisclosureGroup(isExpanded: $isExpanded) {
+            VStack(spacing: 12) {
+                Image(systemName: "bus.fill")
+                Text("TourView")
+            }
+            .padding(.vertical)
+        } label: {
+            Label("Take a tour", systemImage: "bus.fill")
+                .font(.headline.bold())
+        }
+        .tint(.primary)
+    }
+}
+
+// MARK: - Reorder button
+
+private struct ReorderButton: View {
+    var body: some View {
+        Button {
+            print("Reorder")
+        } label: {
+            Text("Reorder")
+                .font(.headline.bold())
+                .foregroundStyle(Color.accentColor)
+                .frame(maxWidth: .infinity)
+                .frame(height: 48)
+                .background(Color.accentColor.opacity(0.15))
+                .clipShape(Capsule())
         }
     }
 }
