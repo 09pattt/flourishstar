@@ -8,17 +8,9 @@
 
 import SwiftUI
 
-struct HomeView: View {
-    
-    private enum Config {
-        enum Size {
-            static let menu: CGFloat = 48
-            static let menuFont: CGFloat = 24
-        }
-    }
-    
-    // MARK: - Body
+// MARK: - Body
 
+struct HomeView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
@@ -29,15 +21,17 @@ struct HomeView: View {
                 }
                 
                 // Home content stack
+                
                 TourView()
                 TodayView()
+                InThisWeekView()
                 ReorderButton()
                 
             }
             .padding(.horizontal)
         }
         
-        // MARK: - Safe area bar
+        // Safe area bar
         
         .safeAreaBar(edge: .top) {
             HStack(alignment: .center) {
@@ -54,50 +48,7 @@ struct HomeView: View {
                 
                 Spacer()
                 
-                Menu {
-                    Label("View menu", systemImage: "text.rectangle.page")
-                    
-                    Button {
-                        print("Edit view")
-                    } label: {
-                        Label("Edit view", systemImage: "text.line.first.and.arrowtriangle.forward")
-                    }
-                    
-                    Button {
-                        print("Expand view")
-                    } label: {
-                        Label("Expand view", systemImage: "arrow.up.and.line.horizontal.and.arrow.down")
-                    }
-                    
-                    Button {
-                        print("Collapse view")
-                    } label: {
-                        Label("Collapse view", systemImage: "arrow.down.and.line.horizontal.and.arrow.up")
-                    }
-                    
-                    Divider()
-                    
-                    Label("Development", systemImage: "wrench.and.screwdriver")
-                    
-                    Button {
-                        print("Define")
-                    } label: {
-                        Label("Define", systemImage: "gear")
-                    }
-                    Button {
-                        print("Information")
-                    } label: {
-                        Label("Information", systemImage: "text.menu")
-                    }
-                } label: {
-                    Image(systemName: "slider.horizontal.3")
-                        .font(.system(size: Config.Size.menuFont, weight: .semibold))
-                        .foregroundStyle(.primary)
-                        .frame(width: Config.Size.menu, height: Config.Size.menu)
-                        .contentShape(Circle())
-                }
-                .buttonStyle(.plain)
-                .glassEffect(.regular.interactive(), in: .circle)
+                HomeMenu()
             }
             .padding(.horizontal, 20)
             .padding(.top, 12)
@@ -175,6 +126,56 @@ private struct TodayView: View {
     }
 }
 
+// MARK: - In this week view
+
+private struct InThisWeekView: View {
+    @State private var isExpanded: Bool = true
+    private let blockHeight: CGFloat = 160
+    private let fillOpacity: Double = 0.15
+    
+    var body: some View {
+        DisclosureGroup(isExpanded: $isExpanded) {
+            VStack {
+                GeometryReader { geometry in
+                    ScrollView(.horizontal) {
+                        LazyHStack(spacing: 0) {
+                            RoundedRectangle(cornerRadius: 24)
+                                .fill(.red.opacity(fillOpacity))
+                                .frame(
+                                    width: geometry.size.width,
+                                    height: blockHeight
+                                )
+                            
+                            RoundedRectangle(cornerRadius: 24)
+                                .fill(.yellow.opacity(fillOpacity))
+                                .frame(
+                                    width: geometry.size.width,
+                                    height: blockHeight
+                                )
+                            
+                            RoundedRectangle(cornerRadius: 24)
+                                .fill(.pink.opacity(fillOpacity))
+                                .frame(
+                                    width: geometry.size.width,
+                                    height: blockHeight
+                                )
+                        }
+                        .scrollTargetLayout()
+                    }
+                    .scrollTargetBehavior(.paging)
+                    .scrollIndicators(.hidden)
+                }
+                .frame(height: blockHeight)
+            }
+            .padding(.vertical)
+        } label: {
+            Label("In this week", systemImage: "calendar.day.timeline.left")
+                .font(.headline.bold())
+        }
+        .tint(.primary)
+    }
+}
+
 // MARK: - Tour view
 
 private struct TourView: View {
@@ -210,5 +211,39 @@ private struct ReorderButton: View {
                 .background(Color.accentColor.opacity(0.15))
                 .clipShape(Capsule())
         }
+    }
+}
+
+// MARK: - Safe area components
+
+private struct HomeMenu: View {
+    var body: some View {
+        Menu {
+            Button {
+                print("Edit view")
+            } label: {
+                Label("Edit view", systemImage: "text.line.first.and.arrowtriangle.forward")
+            }
+            
+            Button {
+                print("Expand view")
+            } label: {
+                Label("Expand view", systemImage: "arrow.up.and.line.horizontal.and.arrow.down")
+            }
+            
+            Button {
+                print("Collapse view")
+            } label: {
+                Label("Collapse view", systemImage: "arrow.down.and.line.horizontal.and.arrow.up")
+            }
+        } label: {
+            Image(systemName: "slider.horizontal.3")
+                .font(.system(size: 24, weight: .semibold))
+                .foregroundStyle(.primary)
+                .frame(width: 48, height: 48)
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .glassEffect(.regular.interactive(), in: .circle)
     }
 }
